@@ -1,0 +1,275 @@
+[
+  {
+    "slug": "iglooconf-2027-helsinki-2027-02",
+    "title": "IglooConf 2027",
+    "summary": "IglooConf 2027 is a two-day conference focused on Azure technologies, aimed at professionals in the cloud computing space.",
+    "start": "2027-02-04",
+    "end": "2027-02-05",
+    "allDay": true,
+    "timezone": "Europe/Helsinki",
+    "mode": "in_person",
+    "venue": "Scandic Park Helsinki",
+    "city": "Helsinki",
+    "country": "FI",
+    "organizer": "Finland Azure User Group",
+    "price": "paid",
+    "type": "conference",
+    "topics": [
+      "software",
+      "cloud"
+    ],
+    "audiences": [
+      "developers",
+      "data",
+      "tech-leaders"
+    ],
+    "url": "https://iglooconf.fi",
+    "page": "https://events.intentface.com/e/iglooconf-2027-helsinki-2027-02"
+  },
+  {
+    "slug": "swetugg-stockholm-2027-stockholm-2027-02",
+    "title": "Swetugg Stockholm 2027",
+    "summary": "Swetugg Stockholm 2027 is an event focusing on developers and technology.",
+    "start": "2027-02-02",
+    "end": "2027-02-03",
+    "allDay": true,
+    "timezone": "Europe/Stockholm",
+    "mode": "in_person",
+    "venue": null,
+    "city": "Stockholm",
+    "country": "SE",
+    "organizer": null,
+    "price": "unknown",
+    "type": "conference",
+    "topics": [
+      "software"
+    ],
+    "audiences": [
+      "developers",
+      "tech-leaders"
+    ],
+    "url": "https://swetugg.se",
+    "page": "https://events.intentface.com/e/swetugg-stockholm-2027-stockholm-2027-02"
+  },
+  {
+    "slug": "goto-copenhagen-2027-copenhagen-2027-10",
+    "title": "GOTO Copenhagen 2027",
+    "summary": null,
+    "start": "2027-10-04",
+    "end": "2027-10-08",
+    "allDay": true,
+    "timezone": "Europe/Copenhagen",
+    "mode": "in_person",
+    "venue": null,
+    "city": "Copenhagen",
+    "country": "DK",
+    "organizer": null,
+    "price": "unknown",
+    "type": "conference",
+    "topics": [
+      "software",
+      "web"
+    ],
+    "audiences": [
+      "developers",
+      "tech-leaders"
+    ],
+    "url": "https://dev.events/conferences/goto-copenhagen-2027-lrazg9z6",
+    "page": "https://events.intentface.com/e/goto-copenhagen-2027-copenhagen-2027-10"
+  },
+  {
+    "slug": "arctic-conference-oulu-2027-02",
+    "title": "ARCtic Conference",
+    "summary": "The ARCtic Conference is a three-day learning experience for Apple developers, featuring a curated program, networking activities, ski trips, and more, held in Oulu, Finland.",
+    "start": "2027-02-02",
+    "end": "2027-02-04",
+    "allDay": true,
+    "timezone": "Europe/Helsinki",
+    "mode": "in_person",
+    "venue": "Theatre Rio",
+    "city": "Oulu",
+    "country": "FI",
+    "organizer": "Luotu",
+    "price": "paid",
+    "type": "conference",
+    "topics": [
+      "mobile",
+      "product"
+    ],
+    "audiences": [
+      "developers",
+      "product",
+      "designers"
+    ],
+    "url": "https://arcticonference.com",
+    "page": "https://events.intentface.com/e/arctic-conference-oulu-2027-02"
+  },
+  {
+    "slug": "ai-in-production-newcastle-upon-tyne-2027-06",
+    "title": "AI in Production",
+    "summary": "AI in Production is a conference focused on AI and Machine Learning operations, offering workshops and talks for professionals in the field.",
+    "start": "2027-06-10",
+    "end": "2027-06-11",
+    "allDay": true,
+    "timezone": "Europe/London",
+    "mode": "in_person",
+    "venue": "The Catalyst",
+    "city": "Newcastle upon Tyne",
+    "country": "GB",
+    "organizer": "Jumping Rivers",
+    "price": "paid",
+    "type": "conference",
+    "topics": [
+      "ai",
+      "software",
+      "data"
+    ],
+    "audiences": [
+      "developers",
+      "ai-engineers",
+      "data",
+      "tech-leaders"
+    ],
+    "url": "https://ai-in-production.jumpingrivers.com",
+    "page": "https://events.intentface.com/e/ai-in-production-newcastle-upon-tyne-2027-06",
+    "similarity": 0.666
+  },
+  {
+    "slug": "agentics-day-mcp-agents-europe-barcelona-2027-03",
+    "title": "Agentics Day: MCP + Agents Europe",
+    "summary": "Agentics Day: MCP + Agents Europe is a conference for professionals in the technology sector.",
+    "start": "2027-03-15",
+    "end": "2027-03-15",
+    "allDay": true,
+    "timezone": "Europe/Madrid",
+    "mode": "in_person",
+    "venue": null,
+    "city": "Barcelona",
+    "country": "ES",
+    "organizer": null,
+    "price": "unknown",
+    "type": "conference",
+    "topics": [
+      "ai",
+      "genai",
+      "software",
+      "cloud"
+    ],
+    "audiences": [
+      "developers",
+      "ai-engineers",
+      "tech-leaders"
+    ],
+    "url": "https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/co-located-events/agentics-day-mcp-agents",
+    "page": "https://events.intentface.com/e/agentics-day-mcp-agents-europe-barcelona-2027-03",
+    "similarity": 0.615
+  },
+  {
+    "slug": "wearedevelopers-world-congress-2027-berlin-2027-07",
+    "title": "WeAreDevelopers World Congress 2027",
+    "summary": "Developer conference in Berlin for software engineers, AI builders and technology leaders.",
+    "start": "2027-07-14",
+    "end": "2027-07-16",
+    "allDay": true,
+    "timezone": "Europe/Berlin",
+    "mode": "in_person",
+    "venue": "Messe Berlin",
+    "city": "Berlin",
+    "country": "DE",
+    "organizer": "WeAreDevelopers",
+    "price": "paid",
+    "type": "conference",
+    "topics": [
+      "ai",
+      "software",
+      "web"
+    ],
+    "audiences": [
+      "developers",
+      "ai-engineers",
+      "tech-leaders"
+    ],
+    "url": "https://wearedevelopers.com/world-congress",
+    "page": "https://events.intentface.com/e/wearedevelopers-world-congress-2027-berlin-2027-07",
+    "similarity": 0.682
+  },
+  {
+    "slug": "devworld-conference-amsterdam-2027-06",
+    "title": "Devworld Conference",
+    "summary": "Devworld Conference is a gathering for modern tech teams focused on AI, leadership, engineering, data, and product management.",
+    "start": "2027-06-03",
+    "end": "2027-06-04",
+    "allDay": true,
+    "timezone": "Europe/Amsterdam",
+    "mode": "hybrid",
+    "venue": "RAI Amsterdam",
+    "city": "Amsterdam",
+    "country": "NL",
+    "organizer": null,
+    "price": "paid",
+    "type": "conference",
+    "topics": [
+      "software"
+    ],
+    "audiences": [
+      "developers",
+      "tech-leaders"
+    ],
+    "url": "https://devworldconference.com",
+    "page": "https://events.intentface.com/e/devworld-conference-amsterdam-2027-06",
+    "similarity": 0.691
+  },
+  {
+    "slug": "cityai-by-cityjs-conference-london-2027-04",
+    "title": "CityAI by CityJS Conference",
+    "summary": "CityAI by CityJS Conference is a three-day event featuring workshops, meetups, and talks on AI engineering, designed for engineers interested in AI in production.",
+    "start": "2027-04-21",
+    "end": "2027-04-23",
+    "allDay": true,
+    "timezone": "Europe/London",
+    "mode": "in_person",
+    "venue": "Kensington Town Hall",
+    "city": "London",
+    "country": "GB",
+    "organizer": null,
+    "price": "paid",
+    "type": "conference",
+    "topics": [
+      "software",
+      "web",
+      "data"
+    ],
+    "audiences": [
+      "developers"
+    ],
+    "url": "https://london.cityaiconf.org",
+    "page": "https://events.intentface.com/e/cityai-by-cityjs-conference-london-2027-04",
+    "similarity": 0.721
+  },
+  {
+    "slug": "codecrafts-2027-vienna-2027-05",
+    "title": "CodeCrafts 2027",
+    "summary": "CodeCrafts 2027 is a single-day conference for senior software professionals focusing on relevant software practices and innovations.",
+    "start": "2027-05-20",
+    "end": "2027-05-20",
+    "allDay": true,
+    "timezone": "Europe/Vienna",
+    "mode": "in_person",
+    "venue": "Expedithalle Wien",
+    "city": "Vienna",
+    "country": "AT",
+    "organizer": "SQUER",
+    "price": "paid",
+    "type": "conference",
+    "topics": [
+      "software"
+    ],
+    "audiences": [
+      "developers",
+      "tech-leaders"
+    ],
+    "url": "https://code-crafts.com",
+    "page": "https://events.intentface.com/e/codecrafts-2027-vienna-2027-05",
+    "similarity": 0.624
+  }
+]

@@ -1,105 +1,91 @@
 // @/app/api/chat/route.ts
-import { google } from "@ai-sdk/google";
-import { streamText, tool, stepCountIs, convertToModelMessages } from "ai";
-import { z } from "zod";
+import {
+  streamText,
+  isStepCount,
+  convertToModelMessages,
+  toUIMessageStream,
+  createUIMessageStreamResponse,
+} from "ai";
+import {
+  createPlannerTools,
+  plannerInstructions,
+  type CopilotMessage,
+} from "@/lib/agents/planner";
+import { getMockMode } from "@/lib/config";
+import type { EventItem } from "@/lib/events";
+import { mockEvents } from "@/lib/mock/scout";
+import { plannerModel } from "@/lib/models";
 
-// Maximum duration for the API route (in seconds)
-export const maxDuration = 30;
+// Parallel searches plus a draft can take a while (in seconds)
+export const maxDuration = 120;
 
-// Type definitions for tool results
-// These types help with type safety when handling tool outputs in the frontend
-export interface WeatherResult {
-  location: string;
-  temperature: number;
-}
-
-export type WeatherWearItem = {
-  title: string;
-  description: string;
-};
-
-export type WeatherWear = {
-  suggestions: Array<WeatherWearItem>;
-};
+// HOW A REQUEST FLOWS
+//
+//   browser ──► Planner ──► scoutEvents ──► Scout ┐
+//   (useChat)   (the LLM     (tool)         Scout ├─► events.intentface.com (MCP)
+//               Henna                       Scout ┘
+//               talks to) ──► writeProposal ──► Writer ──► skills/event-proposal
+//                             (tool)
+//
+// The agents live in /lib/agents. This file only wires the Planner to the
+// browser.
 
 export async function POST(req: Request) {
-  // Extract messages from the request body
-  // Messages contain the conversation history (user and assistant messages)
-  const { messages } = await req.json();
+  // messages: the conversation so far
+  // document: the proposal as it is in the browser right now (see the
+  //           sendMessage call in components/chat.tsx)
+  const { messages, document = "" }: { messages: CopilotMessage[]; document?: string } =
+    await req.json();
 
-  // streamText is the core function for generating streaming AI responses
-  // It supports tool calling, which allows the LLM to use external functions
+  // The server keeps nothing between requests. Events found earlier are read
+  // back from the conversation, so the Writer can use them.
+  const knownEvents = collectKnownEvents(messages);
+  const tools = createPlannerTools({ document, knownEvents });
+
   const result = streamText({
-    // Model configuration - using Google Gemini 2.0 Flash
-    model: google("gemini-3.1-flash-lite"),
+    model: plannerModel(),
+    instructions: plannerInstructions(document),
 
-    // Convert UIMessages from the frontend to ModelMessages for the AI
-    // convertToModelMessages is async in AI SDK v6 (supports async Tool.toModelOutput)
-    messages: await convertToModelMessages(messages),
+    // Convert UIMessages from the frontend to ModelMessages for the LLM.
+    // Passing the tools lets each tool decide what the LLM sees of its
+    // result (toModelOutput). Tool calls cut short by "Stop" are dropped.
+    messages: await convertToModelMessages(messages, {
+      tools,
+      ignoreIncompleteToolCalls: true,
+    }),
 
-    // System prompt defines the AI's behavior and personality
-    system: `You are a intergalactic weatherman in the year 10 245! You can tell the weather in any place in the galaxy and suggest equipment to wear based on the weather in the location. Use the "weather" tool to get a generated weather in a location, and the "whatToWear" tool to list futuristic things to wear based on the galactic weather. Always suggest that you can provide things to wear if the user isn't asking.
+    tools,
 
-    Pretend to be a very casual space farer that thinks it's normal to travel in space like a tourist, casually talk about the weather in space and suggest things to wear based on the weather (things like "Yeah there might be some ion storms, so..").
-
-    Don't talk about equipment being made up, but commit fully to being a weatherrman in the year 10 245.`,
-
-    // stopWhen defines when to stop the multi-step tool calling loop
-    // stepCountIs(5) means: stop after 5 steps if tools are still being called
-    // A "step" is one generation cycle (which may include tool calls + results)
-    stopWhen: stepCountIs(5),
-
-    // Tools are functions the LLM can call to perform specific tasks
-    // The LLM decides when to call these tools based on the conversation context
-    tools: {
-      // Tool 1: Get weather information (mock data for demo purposes)
-      weather: tool({
-        description: "Get the weather in a location",
-
-        // inputSchema (renamed from 'parameters' in v5) defines the expected input
-        // The LLM generates inputs matching this schema
-        inputSchema: z.object({
-          location: z.string().describe("The location to get the weather for"),
-        }),
-
-        // execute is called when the LLM invokes this tool
-        // It receives the input arguments and optional execution options
-        execute: async ({ location }) => ({
-          location,
-          // Mock temperature generation for demonstration
-          temperature: 72 + Math.floor(Math.random() * 221) - 10,
-        }),
-      }),
-
-      // Tool 2: Generate clothing suggestions based on weather
-      whatToWear: tool({
-        description:
-          "List things to wear based on the weather (maximum 3 items)",
-
-        inputSchema: z.object({
-          suggestions: z
-            .array(
-              z.object({
-                title: z.string().describe("Title of the equipment"),
-                description: z
-                  .string()
-                  .describe("Description of the equipment"),
-              }),
-            )
-            .max(3)
-            .describe("List of space equipment suggestions (up to 3 items)"),
-        }),
-
-        // This tool simply returns the suggestions the LLM generated
-        // In a real app, you might fetch data from a database or API
-        execute: async ({ suggestions }) => ({
-          suggestions,
-        }),
-      }),
-    },
+    // The Planner may take up to 6 steps per message
+    // (for example: search, comment, write, comment)
+    stopWhen: isStepCount(6),
   });
 
-  // Convert the result to a UI message stream response for the client
-  // This enables real-time streaming of the AI response to the frontend
-  return result.toUIMessageStreamResponse();
+  // Stream everything to the browser: text, tool calls, and the progress
+  // updates the tools yield while they run
+  return createUIMessageStreamResponse({
+    stream: toUIMessageStream({
+      stream: result.stream,
+      tools,
+      // Send the real error message to the browser. Fine for a starter,
+      // but think about what Henna should see instead.
+      onError: (error) => (error instanceof Error ? error.message : String(error)),
+    }),
+  });
+}
+
+function collectKnownEvents(messages: CopilotMessage[]): Map<string, EventItem> {
+  const known = new Map<string, EventItem>();
+  if (getMockMode()) {
+    for (const event of mockEvents) known.set(event.slug, event);
+  }
+  for (const message of messages) {
+    for (const part of message.parts) {
+      if (part.type !== "tool-scoutEvents" || !part.output) continue;
+      for (const run of part.output.searches) {
+        for (const event of run.events) known.set(event.slug, event);
+      }
+    }
+  }
+  return known;
 }
