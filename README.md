@@ -2,7 +2,7 @@
 
 A working but deliberately raw AI assistant that finds tech and AI events and turns them into a proposal. It is the starting point for the Intentface Design Engineer assignment.
 
-Everything behind the screen works: three AI agents, real event data, a house format for the proposal. Nothing on the screen is designed: tool calls are printed as JSON, agent progress is a log, and the proposal is a plain textarea. That part is yours.
+Everything behind the screen works: three AI agents, real event data from [events.intentface.com](https://events.intentface.com), a house format for the proposal. Nothing on the screen is designed: tool calls are printed as JSON, agent progress is a log, and the proposal is a plain textarea. That part is yours.
 
 ## Quick start
 
@@ -21,7 +21,7 @@ To run against a real model and live event data:
 2. Get a free Gemini API key from [Google AI Studio](https://aistudio.google.com/) and put it in `.env.local`.
 3. Run `npm run dev`.
 
-## What happens when Henna sends a message
+## What happens when the user sends a message
 
 ```plaintext
 browser ──► Planner ──► scoutEvents ──► Scout ┐
@@ -32,7 +32,7 @@ browser ──► Planner ──► scoutEvents ──► Scout ┐
 
 | Agent       | What it does                                                                                                                                   | File                                               |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| **Planner** | The one Henna talks to. Asks for missing context, decides what to search for, and hands work to the other two.                                  | [lib/agents/planner.ts](lib/agents/planner.ts)     |
+| **Planner** | The one the user talks to. Asks for missing context, decides what to search for, and hands work to the other two.                                  | [lib/agents/planner.ts](lib/agents/planner.ts)     |
 | **Scout**   | Runs one search angle against the event database and returns a shortlist. The Planner starts two to four Scouts at the same time.              | [lib/agents/scout.ts](lib/agents/scout.ts)         |
 | **Writer**  | Drafts or revises the proposal. Follows the house format in [skills/event-proposal/SKILL.md](skills/event-proposal/SKILL.md).                   | [lib/agents/writer.ts](lib/agents/writer.ts)       |
 
@@ -67,7 +67,7 @@ skills/
 
 `useChat` in [components/chat.tsx](components/chat.tsx) gives you `messages`. Each message has `parts`, and those are fully typed (`CopilotMessage`). There are three kinds you care about.
 
-**Text** from Henna or the Planner:
+**Text** from the user or the Planner:
 
 ```typescript
 { type: "text", text: "Got it. I'll look at this from a few angles." }
@@ -177,7 +177,12 @@ To use another model or provider, edit [lib/models.ts](lib/models.ts). See the [
 - Tailwind CSS and [shadcn/ui](https://ui.shadcn.com/)
 - TypeScript and Zod
 
-Useful docs: [tool calling](https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling), [subagents and streaming their progress](https://ai-sdk.dev/docs/agents/subagents), [useChat](https://ai-sdk.dev/docs/ai-sdk-ui/chatbot), [MCP tools](https://ai-sdk.dev/docs/ai-sdk-core/mcp-tools).
+## Going further
+
+- **[events.intentface.com](https://events.intentface.com)**: the event data. Its [llms.txt](https://events.intentface.com/llms.txt) describes the MCP server and the JSON API, with every filter the search accepts.
+- **[ai-sdk.dev](https://ai-sdk.dev/)**: the Vercel AI SDK docs. Start with [tool calling](https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling), [subagents and streaming their progress](https://ai-sdk.dev/docs/agents/subagents), [useChat](https://ai-sdk.dev/docs/ai-sdk-ui/chatbot) and [MCP tools](https://ai-sdk.dev/docs/ai-sdk-core/mcp-tools).
+- **[ui.intentface.com](https://ui.intentface.com/)**: Intentface UI, an unstyled React primitive library for AI chat interfaces and the app shells around them.
+- **[ui-sdk.dev](https://ui-sdk.dev/)**: UI SDK, a library of behaviors for agents to build and drive user interfaces.
 
 ## License
 
