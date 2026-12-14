@@ -182,6 +182,7 @@ To use another model or provider, edit [lib/models.ts](lib/models.ts). See the [
 - **[events.intentface.com](https://events.intentface.com)**: the event data. Its [llms.txt](https://events.intentface.com/llms.txt) describes the MCP server and the JSON API, with every filter the search accepts.
 - **[ai-sdk.dev](https://ai-sdk.dev/)**: the Vercel AI SDK docs. Start with [tool calling](https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling), [subagents and streaming their progress](https://ai-sdk.dev/docs/agents/subagents), [useChat](https://ai-sdk.dev/docs/ai-sdk-ui/chatbot) and [MCP tools](https://ai-sdk.dev/docs/ai-sdk-core/mcp-tools).
 - **[ui.intentface.com](https://ui.intentface.com/)**: Intentface UI, an unstyled React primitive library for AI chat interfaces and the app shells around them.
+- **[if-ui-elements.vercel.app](https://if-ui-elements.vercel.app/)**: Intentface UI Elements, the Intentface UI library for generative UI.
 - **[ui-sdk.dev](https://ui-sdk.dev/)**: UI SDK, a library of behaviors for agents to build and drive user interfaces.
 
 ## License
