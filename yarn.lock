@@ -47,7 +47,7 @@
     "@workflow/serde" "4.1.0"
     eventsource-parser "^3.1.1"
 
-"@ai-sdk/provider@4.0.40":
+"@ai-sdk/provider@^4.0.40", "@ai-sdk/provider@4.0.40":
   version "4.0.40"
   resolved "https://registry.npmjs.org/@ai-sdk/provider/-/provider-4.0.40.tgz"
   integrity sha512-NtOF+ZFG6L1LIADoPAWy3yKMJgUOMlnB26eF/Qo9G5rMT6QkorqjJ03jX+i0t0Qm8fpC6ZkL7cInn92r6cmngA==
@@ -3224,11 +3224,6 @@ uri-js@^4.2.2:
   integrity sha512-7rKUyy33Q1yc98pQ1DAmLtwX109F7TIfWlW1Ydo8Wl1ii1SeHieeh0HHfPeL2fMXK6z0s8ecKs9frCuLJvndBg==
   dependencies:
     punycode "^2.1.0"
-
-use-stick-to-bottom@^1.1.1:
-  version "1.1.1"
-  resolved "https://registry.npmjs.org/use-stick-to-bottom/-/use-stick-to-bottom-1.1.1.tgz"
-  integrity sha512-JkDp0b0tSmv7HQOOpL1hT7t7QaoUBXkq045WWWOFDTlLGRzgIIyW7vyzOIJzY7L2XVIG7j1yUxeDj2LHm9Vwng==
 
 use-sync-external-store@^1.6.0:
   version "1.7.0"
